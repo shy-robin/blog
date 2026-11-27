@@ -11,7 +11,6 @@ import { ArticleMobileToc } from "@/components/article-mobile-toc";
 import { PreviewBanner } from "@/components/preview-banner";
 import { getPost, getHeadings, formatDate } from "@/sanity/posts";
 import { imageUrl, imageDimensions } from "@/sanity/images";
-import { postsUrl } from "@/lib/post-search";
 import { Comments } from "@/components/comments";
 import { getPostMetadata } from "@/lib/seo";
 import { getReadingStats } from "@/lib/reading-stats";
@@ -55,9 +54,7 @@ export default async function PostPage({ params }: Props) {
             {!!post.tags?.length && (
               <ul className="article-tags" aria-label="文章标签">
                 {post.tags.map((tag) => (
-                  <li key={tag}>
-                    <Link href={postsUrl("", tag)}>{tag}</Link>
-                  </li>
+                  <li key={tag}>{tag}</li>
                 ))}
               </ul>
             )}
