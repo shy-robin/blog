@@ -78,9 +78,6 @@ export function ThemeToggle() {
       aria-label={label}
     >
       <DockIcon name={theme === "dark" ? "sun" : "moon"} />
-      <span className="dock-label" aria-hidden="true">
-        {label}
-      </span>
     </button>
   );
 }

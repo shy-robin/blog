@@ -93,7 +93,7 @@ npm run dev
 
 ```
 src/app        路由（页面、RSS、OG、revalidate API、内嵌 Studio）
-src/components 前台组件（dock、搜索、筛选、正文、评论、主题切换等）
+src/components 前台组件（顶部导航、正文、评论、主题切换等）
 src/lib        纯逻辑（搜索、分页、主题、SEO、导航音效）
 src/sanity     数据层（GROQ 查询、schema、图片）与 Studio 配置入口
 tests          node --test 测试
