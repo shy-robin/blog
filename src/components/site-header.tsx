@@ -20,7 +20,7 @@ export function SiteHeader({
 }) {
   return (
     <header className="site-header">
-      <Link className="site-logo" href="/posts">
+      <Link className="site-logo" href="/">
         {name}
       </Link>
       <nav className="site-nav" aria-label="主导航">

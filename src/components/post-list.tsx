@@ -2,6 +2,19 @@ import Link from "next/link";
 import type { Post } from "@/sanity/posts";
 import { formatMonthDay, groupPostsByYear } from "@/lib/post-archive";
 
+export function PostRow({ post }: { post: Post }) {
+  return (
+    <li className="post-row">
+      <Link href={`/posts/${encodeURIComponent(post.slug)}`}>{post.title}</Link>
+      {post.publishedAt && (
+        <time dateTime={post.publishedAt}>
+          {formatMonthDay(post.publishedAt)}
+        </time>
+      )}
+    </li>
+  );
+}
+
 export function PostList({ posts }: { posts: Post[] }) {
   if (!posts.length)
     return (
@@ -20,16 +33,7 @@ export function PostList({ posts }: { posts: Post[] }) {
           </h2>
           <ul className="post-list">
             {group.posts.map((post) => (
-              <li className="post-row" key={post._id}>
-                <Link href={`/posts/${encodeURIComponent(post.slug)}`}>
-                  {post.title}
-                </Link>
-                {post.publishedAt && (
-                  <time dateTime={post.publishedAt}>
-                    {formatMonthDay(post.publishedAt)}
-                  </time>
-                )}
-              </li>
+              <PostRow key={post._id} post={post} />
             ))}
           </ul>
         </section>

@@ -1,19 +1,25 @@
-import { permanentRedirect } from "next/navigation";
+import { BlogShell } from "@/components/blog-shell";
+import { HomeView } from "@/components/home-view";
+import { getPosts } from "@/sanity/posts";
+import { getProfile } from "@/sanity/portfolio";
+import { displayProfile } from "@/lib/portfolio";
+import { getPageMetadata } from "@/lib/seo";
 
-export default async function EntryPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries(await searchParams)) {
-    for (const item of Array.isArray(value)
-      ? value
-      : value === undefined
-        ? []
-        : [value]) {
-      query.append(key, item);
-    }
-  }
-  permanentRedirect(query.size ? `/posts?${query}` : "/posts");
+export const revalidate = 60;
+
+export async function generateMetadata() {
+  const profile = displayProfile(await getProfile().catch(() => null));
+  return getPageMetadata("首页", "/", profile.intro);
+}
+
+export default async function HomePage() {
+  const [profile, posts] = await Promise.all([
+    getProfile().catch(() => null),
+    getPosts(),
+  ]);
+  return (
+    <BlogShell>
+      <HomeView profile={displayProfile(profile)} posts={posts} />
+    </BlogShell>
+  );
 }
