@@ -37,9 +37,11 @@
 ### Task 1: 统一字体
 
 **Files:**
+
 - Modify: `src/app/globals.css`（`:root` 的 `--font-display`，以及所有标题相关规则）
 
 **Interfaces:**
+
 - Consumes: 无
 - Produces: `--font-display` 指向 LXGW 文楷栈，后续任务不再依赖宋体。
 
@@ -98,9 +100,11 @@ git commit -m "style: unify typography to a single font and weight"
 ### Task 2: 去掉分隔线与外框线
 
 **Files:**
+
 - Modify: `src/app/globals.css`
 
 **Interfaces:**
+
 - Consumes: Task 1 的字体统一结果。
 - Produces: 无。
 
@@ -153,9 +157,11 @@ git commit -m "style: remove divider and frame rules"
 ### Task 3: 用底色替代卡片与控件的边框
 
 **Files:**
+
 - Modify: `src/app/globals.css`
 
 **Interfaces:**
+
 - Consumes: Task 2 的结果。
 - Produces: 无。
 
@@ -195,9 +201,11 @@ git commit -m "style: replace card and control borders with surface tints"
 ### Task 4: 同步设计文档
 
 **Files:**
+
 - Modify: `DESIGN.md`
 
 **Interfaces:**
+
 - Consumes: Task 1–3 的实际结果。
 - Produces: 无。
 
@@ -237,6 +245,7 @@ Expected: 全部通过。
 Run: `npm run dev`，然后用浏览器打开 `http://localhost:3000/posts`、`/about`、`/projects`，以及一篇文章页。分别检查浅色和深色模式。
 
 对应 Review Focus：
+
 - 文章列表行是否仍能区分（focus 1）。
 - 深色模式下代码块与正文是否可分辨（focus 2）。
 - 项目卡片与背景对比是否足够（focus 3）。
