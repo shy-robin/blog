@@ -1,7 +1,6 @@
 "use client";
 
 import { useId, useRef } from "react";
-import { ArrowRight } from "./arrow-right";
 import { SanityImage } from "./sanity-image";
 
 export function WeChatContact({
@@ -23,7 +22,7 @@ export function WeChatContact({
         aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
       >
-        WeChat <ArrowRight />
+        WeChat
       </button>
       <dialog
         className="wechat-dialog"

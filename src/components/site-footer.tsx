@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "./arrow-right";
 import { QQContact } from "./qq-contact";
 import { WeChatContact } from "./wechat-contact";
 import { imageUrl, imageDimensions } from "@/sanity/images";
@@ -15,49 +14,10 @@ export function SiteFooter({ profile }: { profile: Profile }) {
   const email = contactEmailUrl(profile.email);
   const qq = qqContactUrls(profile.qq);
   const wechatQr = imageUrl(profile.wechatQrCode, 600);
-  const hasContacts = Boolean(github || email || qq || wechatQr);
   return (
-    <footer className="directory-footer">
-      {hasContacts && (
-        <section
-          className="footer-column"
-          aria-labelledby="footer-contact-heading"
-        >
-          <h2 id="footer-contact-heading">联系</h2>
-          <ul className="footer-tree">
-            {github && (
-              <li>
-                <a href={github} target="_blank" rel="noreferrer">
-                  GitHub <ArrowRight />
-                </a>
-              </li>
-            )}
-            {qq && (
-              <li>
-                <QQContact urls={qq} />
-              </li>
-            )}
-            {wechatQr && (
-              <li>
-                <WeChatContact
-                  src={wechatQr}
-                  {...imageDimensions(profile.wechatQrCode)}
-                />
-              </li>
-            )}
-            {email && (
-              <li>
-                <a href={email}>
-                  Email <ArrowRight />
-                </a>
-              </li>
-            )}
-          </ul>
-        </section>
-      )}
-      <nav className="footer-column" aria-labelledby="footer-index-heading">
-        <h2 id="footer-index-heading">索引</h2>
-        <ul className="footer-tree">
+    <footer className="site-footer">
+      <nav aria-label="页脚链接">
+        <ul className="footer-links">
           <li>
             <Link href="/posts">文章</Link>
           </li>
@@ -70,6 +30,31 @@ export function SiteFooter({ profile }: { profile: Profile }) {
           <li>
             <a href="/feed.xml">RSS</a>
           </li>
+          {github && (
+            <li>
+              <a href={github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </li>
+          )}
+          {qq && (
+            <li>
+              <QQContact urls={qq} />
+            </li>
+          )}
+          {wechatQr && (
+            <li>
+              <WeChatContact
+                src={wechatQr}
+                {...imageDimensions(profile.wechatQrCode)}
+              />
+            </li>
+          )}
+          {email && (
+            <li>
+              <a href={email}>Email</a>
+            </li>
+          )}
         </ul>
       </nav>
     </footer>

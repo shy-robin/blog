@@ -63,71 +63,6 @@ html {
 .brand-dot {
   color: var(--accent);
 }
-.directory-footer {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-top: 64px;
-  padding-top: 32px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-.directory-footer > * {
-  min-width: 0;
-}
-.footer-column h2 {
-  font-size: 13px;
-  font-weight: 400;
-  margin-bottom: 12px;
-}
-.footer-tree li {
-  position: relative;
-  padding-left: 20px;
-}
-.footer-tree li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid var(--line);
-}
-.footer-tree li:last-child::before {
-  height: 22px;
-  bottom: auto;
-}
-.footer-tree li::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 22px;
-  width: 12px;
-  border-top: 1px solid var(--line);
-}
-.footer-tree a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-.footer-tree svg {
-  width: 14px;
-  height: 14px;
-  transform: rotate(-45deg);
-}
-.footer-wechat-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 44px;
-  color: inherit;
-}
-.footer-wechat-trigger:hover {
-  color: var(--accent);
-}
 .wechat-dialog {
   width: min(calc(100vw - 40px), 352px);
   max-height: calc(100dvh - 48px);
@@ -317,6 +252,52 @@ summary:focus-visible,
   padding: 0 12px;
   color: var(--muted);
   overflow-wrap: anywhere;
+}
+.site-footer {
+  margin-top: 72px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.blog-shell:has(.posts-column) .site-footer,
+.blog-shell:has(.article) .site-footer {
+  width: min(100%, 720px);
+  margin-inline: auto;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-links li {
+  display: inline-flex;
+  align-items: center;
+}
+.footer-links li:not(:last-child)::after {
+  content: "·";
+  margin: 0 2px;
+  color: var(--line);
+}
+.footer-links a,
+.footer-wechat-trigger {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.footer-links a:hover,
+.footer-wechat-trigger:hover {
+  color: var(--accent);
 }
 .site-header {
   display: flex;
@@ -944,14 +925,6 @@ summary:focus-visible,
   width: min(100%, 880px);
   padding-inline: 40px;
 }
-.blog-shell:has(.posts-column) .directory-footer {
-  width: min(100%, 720px);
-  margin-inline: auto;
-}
-.blog-shell:has(.article) .directory-footer {
-  width: min(100%, 720px);
-  margin-inline: auto;
-}
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
@@ -1363,12 +1336,6 @@ summary:focus-visible,
   }
 }
 @media (max-width: 520px) {
-  .directory-footer {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px 20px;
-    margin-top: 44px;
-    padding-top: 28px;
-  }
   .profile-initial {
     font-size: 42px;
     letter-spacing: -0.04em;

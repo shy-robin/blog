@@ -6,7 +6,7 @@ import { ImageConfigContext } from "next/dist/shared/lib/image-config-context.sh
 import { imageConfigDefault } from "next/dist/shared/lib/image-config";
 import nextConfig from "../next.config";
 
-test("footer uses supplied contacts and existing destinations without invented profiles", () => {
+test("footer lists supplied contacts and existing destinations in one row", () => {
   const html = renderToStaticMarkup(
     <ImageConfigContext.Provider
       value={{ ...imageConfigDefault, ...nextConfig.images }}
@@ -36,7 +36,9 @@ test("footer uses supplied contacts and existing destinations without invented p
   ]) {
     assert.ok(html.includes(`href="${href}"`));
   }
-  assert.doesNotMatch(html, /UTC\+8|北京|©|footer-clock/);
+  assert.match(html, /aria-label="页脚链接"/);
+  assert.match(html, /footer-links/);
+  assert.doesNotMatch(html, /UTC\+8|北京|©|footer-clock|footer-column|footer-tree/);
   assert.match(html, /wpa\.qq\.com/);
   assert.match(html, /aria-haspopup="dialog"/);
   assert.match(html, /123456789/);
@@ -51,24 +53,18 @@ test("footer omits missing or unsafe contact links", () => {
       profile={{ githubUrl: "javascript:alert(1)", email: "invalid" }}
     />,
   );
-  assert.doesNotMatch(html, /javascript:|mailto:|footer-contact-heading/);
-  assert.match(html, /footer-index-heading/);
+  assert.doesNotMatch(html, /javascript:|mailto:|GitHub|Email/);
+  assert.match(html, /href="\/posts"/);
 });
 
 test("an empty profile never adds default contact accounts", () => {
   const html = renderToStaticMarkup(<SiteFooter profile={{}} />);
-  assert.doesNotMatch(
-    html,
-    /footer-contact-heading|github\.com|mailto:|aria-haspopup="dialog"/,
-  );
+  assert.doesNotMatch(html, /github\.com|mailto:|aria-haspopup="dialog"|QQ|WeChat/);
 });
 
 test("WeChat without a QR code does not create a broken entry", () => {
   const html = renderToStaticMarkup(
     <SiteFooter profile={{ wechat: "demo_wechat" }} />,
   );
-  assert.doesNotMatch(
-    html,
-    /aria-haspopup="dialog"|demo_wechat|footer-contact-heading/,
-  );
+  assert.doesNotMatch(html, /aria-haspopup="dialog"|demo_wechat|WeChat/);
 });

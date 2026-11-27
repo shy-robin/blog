@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowRight } from "./arrow-right";
 
 export function QQContact({
   urls,
@@ -18,7 +17,7 @@ export function QQContact({
   }, [urls.mobile, urls.desktop]);
   return (
     <a href={href} aria-label="QQ，尝试打开 QQ 应用">
-      QQ <ArrowRight />
+      QQ
     </a>
   );
 }
