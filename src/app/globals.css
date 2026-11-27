@@ -516,7 +516,9 @@ summary:focus-visible,
   min-width: 0;
   color: var(--foreground);
   text-decoration: none;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .post-row a:hover {
   color: var(--accent);
