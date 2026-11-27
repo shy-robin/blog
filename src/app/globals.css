@@ -55,10 +55,15 @@ html {
 }
 .blog-shell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   width: min(100%, 680px);
   min-height: 100vh;
   margin: auto;
   padding: 0 28px calc(48px + env(safe-area-inset-bottom));
+}
+.blog-shell > main {
+  flex: 1;
 }
 .brand-dot {
   color: var(--accent);
