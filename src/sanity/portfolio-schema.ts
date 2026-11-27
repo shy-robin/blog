@@ -69,14 +69,14 @@ export const portfolioSchemaTypes = [
         name: "wechat",
         title: "公开微信号（可选）",
         type: "string",
-        description: "仅保存联系方式；页脚通过下方好友二维码展示微信入口。",
+        description: "仅保存联系方式；关于页展示微信号。",
         validation: (rule) => rule.max(64),
       }),
       defineField({
         name: "wechatQrCode",
         title: "微信好友二维码（可选）",
         description:
-          "上传微信个人二维码名片，页脚点击 WeChat 后展示。请保留完整二维码和四周白边。",
+          "上传微信个人二维码名片（当前前台未展示）。请保留完整二维码和四周白边。",
         type: "image",
         fields: imageFields,
       }),
