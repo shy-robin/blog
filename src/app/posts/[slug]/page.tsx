@@ -9,7 +9,7 @@ import { ArticleRail } from "@/components/article-rail";
 import { ArticleBackToTop } from "@/components/article-back-to-top";
 import { ArticleMobileToc } from "@/components/article-mobile-toc";
 import { PreviewBanner } from "@/components/preview-banner";
-import { getPost, getHeadings, formatDate } from "@/sanity/posts";
+import { getPost, getHeadings, formatArticleDate } from "@/sanity/posts";
 import { imageUrl, imageDimensions } from "@/sanity/images";
 import { Comments } from "@/components/comments";
 import { getPostMetadata } from "@/lib/seo";
@@ -33,6 +33,9 @@ export default async function PostPage({ params }: Props) {
   const headings = getHeadings(post.body);
   const stats = getReadingStats(post.body);
   const cover = imageUrl(post.coverImage);
+  const showUpdated =
+    !!post.updatedAt &&
+    formatArticleDate(post.updatedAt) !== formatArticleDate(post.publishedAt);
   return (
     <>
       {draft && <PreviewBanner />}
@@ -46,19 +49,24 @@ export default async function PostPage({ params }: Props) {
           <div className="article-meta">
             {post.publishedAt && (
               <time dateTime={post.publishedAt}>
-                {formatDate(post.publishedAt)}
+                {formatArticleDate(post.publishedAt)}
               </time>
             )}
-            <span>约 {stats.minutes} 分钟阅读</span>
-            <span>{stats.words.toLocaleString("zh-CN")} 字</span>
-            {!!post.tags?.length && (
-              <ul className="article-tags" aria-label="文章标签">
-                {post.tags.map((tag) => (
-                  <li key={tag}>{tag}</li>
-                ))}
-              </ul>
+            {showUpdated && (
+              <time dateTime={post.updatedAt}>
+                更新于 {formatArticleDate(post.updatedAt)}
+              </time>
             )}
+            <span>{stats.minutes} 分钟</span>
+            <span>{stats.words} 字</span>
           </div>
+          {!!post.tags?.length && (
+            <ul className="article-tags" aria-label="文章标签">
+              {post.tags.map((tag) => (
+                <li key={tag}>#{tag}</li>
+              ))}
+            </ul>
+          )}
         </header>
         <div className="article-content">
           {post.excerpt && <p className="article-summary">{post.excerpt}</p>}

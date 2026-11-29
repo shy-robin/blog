@@ -52,6 +52,18 @@ export const getPost = cache(
     );
   },
 );
+export function formatArticleDate(value?: string) {
+  if (!value || Number.isNaN(Date.parse(value))) return "";
+  const parts = new Intl.DateTimeFormat("en", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    timeZone: "Asia/Shanghai",
+  }).formatToParts(new Date(value));
+  const part = (type: string) =>
+    parts.find((item) => item.type === type)?.value;
+  return `${part("year")}年${part("month")}月${part("day")}日`;
+}
 export function formatDate(value?: string) {
   if (!value || Number.isNaN(Date.parse(value))) return "";
   const parts = new Intl.DateTimeFormat("en", {
