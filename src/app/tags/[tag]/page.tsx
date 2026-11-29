@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BackArrow } from "@/components/back-arrow";
 import { PostList } from "@/components/post-list";
 import { getPostsByTag } from "@/sanity/posts";
 import { site, absoluteUrl } from "@/lib/site";
@@ -39,10 +37,6 @@ export default async function TagPage(props: Props) {
   if (!posts.length) notFound();
   return (
     <div className="posts-column">
-      <Link className="back-link" href="/tags">
-        <BackArrow />
-        所有标签
-      </Link>
       <section className="page-intro">
         <h1>
           #{name}
