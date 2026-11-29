@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import { BlogShell } from "@/components/blog-shell";
 import { SanityImage } from "@/components/sanity-image";
 import { getProfile } from "@/sanity/portfolio";
-import { displayProfile, contactEmailUrl, profileInfo } from "@/lib/portfolio";
+import { displayProfile, contactEmailUrl } from "@/lib/portfolio";
 import { imageUrl, imageDimensions } from "@/sanity/images";
 import { getPageMetadata } from "@/lib/seo";
+import { ArticleBody } from "@/components/article-body";
+
+const aboutPlaceholder =
+  "这里是关于页的正文。在 Sanity 的「个人资料」里填写「关于正文」后，这段内容会被替换。";
 
 export const revalidate = 60;
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,7 +26,6 @@ export default async function AboutPage() {
   const email = contactEmailUrl(profile.email);
   const qq = profile.qq?.trim();
   const wechat = profile.wechat?.trim();
-  const basicInfo = profileInfo(profile);
   const avatarFallback = (
     <span className="profile-initial" aria-hidden="true">
       {profile.name.slice(0, 1).toUpperCase()}
@@ -34,6 +37,11 @@ export default async function AboutPage() {
       ?.split(/\n\s*\n/)
       .map((text) => text.trim())
       .filter(Boolean) || [];
+  const contacts: { label: string; value: string; href?: string }[] = [];
+  if (email)
+    contacts.push({ label: "邮箱", value: profile.email || "", href: email });
+  if (qq) contacts.push({ label: "扣扣", value: qq });
+  if (wechat) contacts.push({ label: "微信", value: wechat });
   return (
     <BlogShell active="about" className="about-shell">
       <div className="about-page">
@@ -61,97 +69,28 @@ export default async function AboutPage() {
             )}
           </div>
         </header>
-        {!!paragraphs.length && (
-          <section className="about-section">
-            <h2>我是谁？</h2>
-            <div className="about-copy">
-              {paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-          </section>
-        )}
-        {!!basicInfo.length && (
-          <section
-            className="about-section"
-            aria-labelledby="basic-info-heading"
-          >
-            <h2 id="basic-info-heading">基本信息</h2>
-            <ul className="about-list">
-              {basicInfo.map((item) => (
-                <li key={item._key}>
-                  <span className="about-list-label">{item.label}</span>
-                  {item.value}
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-        {!!profile.interests.length && (
-          <section className="about-section">
-            <h2>关注方向</h2>
-            <p className="about-copy">
-              {Array.from(new Set(profile.interests)).join("、")}
-            </p>
-          </section>
-        )}
-        {!!profile.experiences.length && (
-          <section className="about-section">
-            <h2>技术经历</h2>
-            <ol className="experience-list">
-              {profile.experiences.map((item) => (
-                <li key={item._key}>
-                  {item.period && (
-                    <p className="experience-period">{item.period}</p>
-                  )}
-                  <h3>{item.role}</h3>
-                  {item.organization && (
-                    <p className="experience-organization">
-                      {item.organization}
-                    </p>
-                  )}
-                  {item.summary && (
-                    <p className="experience-summary">{item.summary}</p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
-        {(email || qq || wechat) && (
-          <section className="about-section" aria-labelledby="contact-heading">
-            <h2 id="contact-heading">联系方式</h2>
-            <ul className="about-list">
-              {email && (
-                <li>
-                  <span className="about-list-label">邮箱</span>
-                  <a href={email}>{profile.email}</a>
-                </li>
-              )}
-              {qq && (
-                <li>
-                  <span className="about-list-label">扣扣</span>
-                  {qq}
-                </li>
-              )}
-              {wechat && (
-                <li>
-                  <span className="about-list-label">微信</span>
-                  {wechat}
-                </li>
-              )}
-            </ul>
-          </section>
-        )}
-        <section className="about-section">
-          <h2>关于这个博客</h2>
+        {profile.aboutBody?.length ? (
+          <ArticleBody body={profile.aboutBody} />
+        ) : (
           <div className="about-copy">
-            <p>
-              这里以 Web
-              前端文章为主，记录真实工程中的问题、分析过程与方案取舍，也保留一些生活里的思考。
-            </p>
+            {(paragraphs.length ? paragraphs : [aboutPlaceholder]).map(
+              (paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ),
+            )}
           </div>
-        </section>
+        )}
+        {!!contacts.length && (
+          <p className="about-contact" aria-label="联系方式">
+            {contacts.map((item, index) => (
+              <span key={item.label}>
+                {index > 0 && " · "}
+                {item.label}{" "}
+                {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+              </span>
+            ))}
+          </p>
+        )}
       </div>
     </BlogShell>
   );

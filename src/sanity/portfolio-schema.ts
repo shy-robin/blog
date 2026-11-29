@@ -40,6 +40,14 @@ export const portfolioSchemaTypes = [
         rows: 8,
       }),
       defineField({
+        name: "aboutBody",
+        title: "关于正文",
+        description:
+          "像写文章一样书写，支持段落、小标题、列表和链接。留空时使用自我介绍。",
+        type: "array",
+        of: [defineArrayMember({ type: "block" })],
+      }),
+      defineField({
         name: "location",
         title: "所在城市（可选）",
         type: "string",

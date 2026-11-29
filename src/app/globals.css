@@ -1012,76 +1012,23 @@ summary:focus-visible,
   line-height: 1.9;
   margin: 0;
 }
-.about-section + .about-section {
-  margin-top: 40px;
-}
-.about-section h2 {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-  margin: 0 0 12px;
-}
-.about-copy,
-.experience-summary {
-  line-height: 1.95;
-  color: var(--muted);
-  white-space: pre-line;
+.about-copy {
+  font-size: 16px;
+  line-height: 2;
   overflow-wrap: anywhere;
-  font-size: 15px;
 }
 .about-copy p + p {
-  margin-top: 12px;
+  margin-top: 16px;
 }
-.about-list {
-  margin: 0;
-  padding-left: 1.4em;
+.about-contact {
+  margin: 48px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.9;
   overflow-wrap: anywhere;
 }
-.about-list li + li {
-  margin-top: 4px;
-}
-.about-list-label {
-  color: var(--foreground);
-}
-.about-list-label::after {
-  content: "：";
-}
-.about-list a {
+.about-contact a {
   color: var(--accent);
-}
-.experience-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.experience-list li {
-  padding-bottom: 24px;
-}
-.experience-list li:last-child {
-  padding-bottom: 0;
-}
-.experience-period {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 0 0 4px;
-}
-.experience-list h3 {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0;
-}
-.experience-organization {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 4px 0 0;
-}
-.experience-summary {
-  font-size: 14px;
-  margin: 8px 0 0;
 }
 .project-list {
   display: grid;
@@ -1353,12 +1300,6 @@ summary:focus-visible,
   }
   .page-intro h1 {
     font-size: 22px;
-  }
-  .about-section h2 {
-    font-size: 20px;
-  }
-  .about-section + .about-section {
-    margin-top: 40px;
   }
   .blog-shell.about-shell,
   .blog-shell:has(.page-intro),

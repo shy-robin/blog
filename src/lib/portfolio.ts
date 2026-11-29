@@ -1,4 +1,4 @@
-import type { PostImage } from "@/sanity/posts";
+import type { PostBody, PostImage } from "@/sanity/posts";
 
 export type Experience = {
   _key: string;
@@ -11,6 +11,7 @@ export type Profile = {
   name?: string;
   intro?: string;
   bio?: string;
+  aboutBody?: PostBody[];
   avatar?: PostImage;
   location?: string;
   githubUrl?: string;
