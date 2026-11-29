@@ -38,19 +38,6 @@ export function HomeView({
   return (
     <div className="home">
       <section className="home-profile" aria-label="个人信息">
-        <div className="home-avatar">
-          {avatar ? (
-            <SanityImage
-              src={avatar}
-              alt={profile.avatar?.alt || `${name} 的头像`}
-              {...imageDimensions(profile.avatar)}
-              sizes="96px"
-              fallback={avatarFallback}
-            />
-          ) : (
-            avatarFallback
-          )}
-        </div>
         <div className="home-identity">
           <h1>
             {name}
@@ -96,6 +83,19 @@ export function HomeView({
               </a>
             </li>
           </ul>
+        </div>
+        <div className="home-avatar">
+          {avatar ? (
+            <SanityImage
+              src={avatar}
+              alt={profile.avatar?.alt || `${name} 的头像`}
+              {...imageDimensions(profile.avatar)}
+              sizes="96px"
+              fallback={avatarFallback}
+            />
+          ) : (
+            avatarFallback
+          )}
         </div>
       </section>
       <section className="home-recent" aria-labelledby="home-recent-heading">

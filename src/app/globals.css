@@ -1399,7 +1399,8 @@ body:has(.wechat-dialog[open]) {
 .home-profile {
   display: flex;
   align-items: center;
-  gap: 28px;
+  justify-content: space-between;
+  gap: 32px;
 }
 .home-avatar {
   display: flex;
