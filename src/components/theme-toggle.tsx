@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { themeStorageKey } from "@/lib/theme";
+import {
+  createChimeMotion,
+  pullChime,
+  stepChime,
+  type ChimeMotion,
+} from "@/lib/chime-motion";
 
 type Theme = "light" | "dark";
 // BlogShell remounts between routes. Keep an explicit choice for this browsing
@@ -23,7 +29,28 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
   const [pulls, setPulls] = useState(0);
   const chime = useRef<SVGSVGElement>(null);
+  const cordRef = useRef<HTMLSpanElement>(null);
+  const bellRef = useRef<HTMLSpanElement>(null);
+  const motion = useRef<ChimeMotion>(createChimeMotion());
   const chosen = useRef(chosenInSession);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    let last = performance.now();
+    function tick(now: number) {
+      const state = motion.current;
+      stepChime(state, (now - last) / 1000);
+      last = now;
+      if (cordRef.current)
+        cordRef.current.style.transform = `rotate(${state.cord}rad)`;
+      if (bellRef.current)
+        bellRef.current.style.transform = `rotate(${state.bell}rad)`;
+      frame = requestAnimationFrame(tick);
+    }
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
@@ -87,6 +114,7 @@ export function ThemeToggle() {
     chosen.current = true;
     chosenInSession = true;
     setPulls((count) => count + 1);
+    pullChime(motion.current);
     const rect = chime.current?.getBoundingClientRect();
     const update = () => flushSync(() => applyTheme(next, setTheme));
     if (rect) {
@@ -115,14 +143,14 @@ export function ThemeToggle() {
       className="pull-cord"
       onClick={toggle}
     >
-      <span className="pull-cord-sway">
+      <span className="pull-cord-sway" ref={cordRef}>
         <span
           className="pull-cord-chain"
           key={pulls}
           data-pulled={pulls > 0 ? true : undefined}
         >
           <span className="pull-cord-line" aria-hidden="true" />
-          <span className="pull-cord-bell">
+          <span className="pull-cord-bell" ref={bellRef}>
             <svg
               className="pull-cord-chime"
               ref={chime}
