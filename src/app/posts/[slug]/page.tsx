@@ -74,12 +74,6 @@ export default async function PostPage({ params }: Props) {
               />
             </div>
           )}
-          <aside className="article-rail">
-            <div className="article-rail-sticky">
-              {!!headings.length && <ArticleTocNav headings={headings} />}
-              <ArticleRailTools />
-            </div>
-          </aside>
           <div className="article-layout">
             {!!headings.length && (
               <ArticleMobileToc title={post.title} headings={headings} />
@@ -91,6 +85,12 @@ export default async function PostPage({ params }: Props) {
             <Link href="/posts">继续浏览文章 →</Link>
           </div>
         </div>
+        <aside className="article-rail">
+          <div className="article-rail-sticky">
+            {!!headings.length && <ArticleTocNav headings={headings} />}
+            <ArticleRailTools />
+          </div>
+        </aside>
         <Comments postId={post._id} />
       </article>
     </>

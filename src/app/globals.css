@@ -730,24 +730,28 @@ summary:focus-visible,
   display: none;
 }
 @media (min-width: 1360px) {
-  .article-content {
-    position: relative;
+  .article {
+    display: grid;
+    grid-template-columns: 720px 200px;
+    column-gap: 48px;
+  }
+  .article > :not(.article-rail) {
+    grid-column: 1;
   }
   .article-rail {
     display: block;
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(100% + 48px);
-    width: 200px;
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: start;
+    position: sticky;
+    top: 48px;
+    height: calc(100vh - 96px);
     font-size: 13px;
   }
   .article-rail-sticky {
-    position: sticky;
-    top: 48px;
     display: flex;
     flex-direction: column;
-    height: calc(100vh - 96px);
+    height: 100%;
   }
   .article-rail-label {
     margin: 0 0 12px;
