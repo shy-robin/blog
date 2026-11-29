@@ -36,8 +36,8 @@ export default async function AboutPage() {
       .filter(Boolean) || [];
   return (
     <BlogShell active="about" className="about-shell">
-      <div className="about-layout">
-        <aside className="about-identity" aria-label="个人信息">
+      <div className="about-page">
+        <header className="about-identity">
           <div className="profile-avatar">
             {avatar ? (
               <SanityImage
@@ -57,51 +57,7 @@ export default async function AboutPage() {
             <span className="brand-dot">.</span>
           </h1>
           <p className="about-headline">{profile.intro}</p>
-          <section
-            className="about-basic-info"
-            aria-labelledby="basic-info-heading"
-          >
-            <h2 id="basic-info-heading">基本信息</h2>
-            <dl>
-              {basicInfo.map((item) => (
-                <div key={item._key}>
-                  <dt>{item.label}</dt>
-                  <dd>{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-          {(email || qq || wechat) && (
-            <section
-              className="about-contact"
-              aria-labelledby="contact-heading"
-            >
-              <h2 id="contact-heading">联系方式</h2>
-              <dl className="about-contact-list">
-                {email && (
-                  <div>
-                    <dt>邮箱</dt>
-                    <dd>
-                      <a href={email}>{profile.email}</a>
-                    </dd>
-                  </div>
-                )}
-                {qq && (
-                  <div>
-                    <dt>扣扣</dt>
-                    <dd>{qq}</dd>
-                  </div>
-                )}
-                {wechat && (
-                  <div>
-                    <dt>微信</dt>
-                    <dd>{wechat}</dd>
-                  </div>
-                )}
-              </dl>
-            </section>
-          )}
-        </aside>
+        </header>
         <div className="about-reading">
           {!!paragraphs.length && (
             <section className="about-section">
@@ -144,6 +100,52 @@ export default async function AboutPage() {
                   </li>
                 ))}
               </ol>
+            </section>
+          )}
+          {!!basicInfo.length && (
+            <section
+              className="about-section"
+              aria-labelledby="basic-info-heading"
+            >
+              <h2 id="basic-info-heading">基本信息</h2>
+              <dl>
+                {basicInfo.map((item) => (
+                  <div key={item._key}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+          {(email || qq || wechat) && (
+            <section
+              className="about-section"
+              aria-labelledby="contact-heading"
+            >
+              <h2 id="contact-heading">联系方式</h2>
+              <dl className="about-contact-list">
+                {email && (
+                  <div>
+                    <dt>邮箱</dt>
+                    <dd>
+                      <a href={email}>{profile.email}</a>
+                    </dd>
+                  </div>
+                )}
+                {qq && (
+                  <div>
+                    <dt>扣扣</dt>
+                    <dd>{qq}</dd>
+                  </div>
+                )}
+                {wechat && (
+                  <div>
+                    <dt>微信</dt>
+                    <dd>{wechat}</dd>
+                  </div>
+                )}
+              </dl>
             </section>
           )}
           <section className="about-section">
