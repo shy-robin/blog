@@ -105,27 +105,37 @@ export function GiscusComments({
 
   return (
     <section ref={sectionRef} className="comments-section" aria-label="评论">
-      <div aria-live="polite">
-        {!visible ? (
-          <button className="comments-action" onClick={() => setVisible(true)}>
-            加载评论
-          </button>
-        ) : status === "loading" ? (
-          <p className="comments-status">正在加载评论…</p>
-        ) : null}
-        {visible && status === "error" && (
-          <div className="comments-error">
-            <p>评论暂时无法加载，请稍后重试。</p>
-            <button
-              className="comments-action"
-              onClick={() => setAttempt((value) => value + 1)}
-            >
-              重新加载
-            </button>
+      <div className="comments-stage">
+        <div
+          ref={containerRef}
+          className={`giscus${status === "ready" ? " is-ready" : ""}`}
+          hidden={status === "error"}
+        />
+        {status !== "ready" && (
+          <div className="comments-placeholder" aria-live="polite">
+            {!visible ? (
+              <button
+                className="comments-action"
+                onClick={() => setVisible(true)}
+              >
+                加载评论
+              </button>
+            ) : status === "loading" ? (
+              <p className="comments-status">正在加载评论…</p>
+            ) : (
+              <div className="comments-error">
+                <p>评论暂时无法加载，请稍后重试。</p>
+                <button
+                  className="comments-action"
+                  onClick={() => setAttempt((value) => value + 1)}
+                >
+                  重新加载
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
-      <div ref={containerRef} className="giscus" hidden={status === "error"} />
       <a
         className="comments-fallback"
         href={`https://github.com/${config.repo}/discussions`}

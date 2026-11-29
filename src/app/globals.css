@@ -1212,8 +1212,18 @@ summary:focus-visible,
   font-size: 13px;
   line-height: 1.8;
 }
-.comments-status {
-  margin-bottom: 20px;
+.comments-stage {
+  position: relative;
+  min-height: 360px;
+}
+.comments-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 .comments-action {
   color: var(--accent);
@@ -1235,6 +1245,11 @@ summary:focus-visible,
 .giscus iframe {
   width: 100%;
   border: 0;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.giscus.is-ready iframe {
+  opacity: 1;
 }
 .posts-loading {
   padding-top: 44px;
