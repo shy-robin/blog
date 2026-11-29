@@ -34,8 +34,8 @@ export default async function PostPage({ params }: Props) {
   const stats = getReadingStats(post.body);
   const cover = imageUrl(post.coverImage);
   const showUpdated =
-    !!post.updatedAt &&
-    formatArticleDate(post.updatedAt) !== formatArticleDate(post.publishedAt);
+    !!post.revisedAt &&
+    formatArticleDate(post.revisedAt) !== formatArticleDate(post.publishedAt);
   return (
     <>
       {draft && <PreviewBanner />}
@@ -53,8 +53,8 @@ export default async function PostPage({ params }: Props) {
               </time>
             )}
             {showUpdated && (
-              <time dateTime={post.updatedAt}>
-                更新于 {formatArticleDate(post.updatedAt)}
+              <time dateTime={post.revisedAt}>
+                更新于 {formatArticleDate(post.revisedAt)}
               </time>
             )}
             <span>{stats.minutes} 分钟</span>

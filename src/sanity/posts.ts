@@ -23,12 +23,13 @@ export type Post = {
   excerpt?: string;
   publishedAt?: string;
   updatedAt?: string;
+  revisedAt?: string;
   tags?: string[];
   coverImage?: PostImage;
   body?: PostBody[];
 };
 const options = { next: { revalidate: 60, tags: ["posts"] } };
-const fields = `_id,title,"slug":slug.current,excerpt,publishedAt,"updatedAt":_updatedAt,tags,coverImage`;
+const fields = `_id,title,"slug":slug.current,excerpt,publishedAt,"updatedAt":_updatedAt,revisedAt,tags,coverImage`;
 export const getPosts = cache(
   async (): Promise<Post[]> =>
     client.fetch(

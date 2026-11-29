@@ -44,6 +44,12 @@ export const schemaTypes = [
         initialValue: () => new Date().toISOString(),
       }),
       defineField({
+        name: "revisedAt",
+        title: "更新日期（可选）",
+        description: "只在内容有实质修改时填写；留空则文章页不显示“更新于”。",
+        type: "date",
+      }),
+      defineField({
         name: "legacySource",
         title: "旧博客原始信息",
         type: "object",
