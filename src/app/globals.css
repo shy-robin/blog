@@ -1,4 +1,5 @@
-@import "./fonts/lxgw-wenkai-screen.css";
+@import "./fonts/sarasa-gothic-sc/sarasa-gothic-sc.css";
+@import "./fonts/hack-nerd-font/hack-nerd-font.css";
 
 @tailwind base;
 @tailwind components;
@@ -20,8 +21,8 @@
   --selection-background: #e5e5e6;
   --selection-foreground: #383a42;
   --font-display:
-    "LXGW WenKai Screen", var(--font-geist-sans), "PingFang SC",
-    "Microsoft YaHei", sans-serif;
+    "Sarasa Gothic SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "Hack Nerd Font", ui-monospace, monospace;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -41,9 +42,7 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family:
-    "LXGW WenKai Screen", var(--font-geist-sans), "PingFang SC",
-    "Microsoft YaHei", sans-serif;
+  font-family: "Sarasa Gothic SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 ::selection {
   color: var(--selection-foreground);
@@ -376,7 +375,7 @@ summary:focus-visible,
 .post-row time {
   flex-shrink: 0;
   color: var(--muted);
-  font-family: var(--font-geist-mono), monospace;
+  font-family: var(--font-mono), monospace;
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -400,7 +399,7 @@ summary:focus-visible,
 }
 .article-count {
   font:
-    12px var(--font-geist-mono),
+    12px var(--font-mono),
     monospace;
   color: var(--muted);
 }
@@ -546,7 +545,7 @@ summary:focus-visible,
 }
 .article-body :not(pre) > code {
   font:
-    0.86em var(--font-geist-mono),
+    0.86em var(--font-mono),
     monospace;
   background: var(--surface);
   padding: 3px 6px;
@@ -560,7 +559,7 @@ summary:focus-visible,
 .code-block figcaption {
   padding: 8px 16px;
   font:
-    11px var(--font-geist-mono),
+    11px var(--font-mono),
     monospace;
   color: var(--muted);
   background: var(--surface);
@@ -569,7 +568,7 @@ summary:focus-visible,
   padding: 20px;
   overflow-x: auto;
   font:
-    13px/1.85 var(--font-geist-mono),
+    13px/1.85 var(--font-mono),
     monospace;
   tab-size: 2;
   scrollbar-width: thin;

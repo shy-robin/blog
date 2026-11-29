@@ -1,0 +1,19 @@
+/* Hack Nerd Font 400 subset (MIT and Bitstream Vera licences, see LICENSE) */
+@font-face {
+  font-family: "Hack Nerd Font";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./hack-nerd-font-400.woff2") format("woff2");
+  unicode-range: U+20-7E,U+A0-17F,U+2010-2027,U+2030-205E,U+2100-214F,U+2190-22FF,U+2500-259F,U+2713,U+3000-303F,U+FF00-FFEF;
+}
+
+/* Hack Nerd Font 700 subset (MIT and Bitstream Vera licences, see LICENSE) */
+@font-face {
+  font-family: "Hack Nerd Font";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("./hack-nerd-font-700.woff2") format("woff2");
+  unicode-range: U+20-7E,U+A0-17F,U+2010-2027,U+2030-205E,U+2100-214F,U+2190-22FF,U+2500-259F,U+2713,U+3000-303F,U+FF00-FFEF;
+}
