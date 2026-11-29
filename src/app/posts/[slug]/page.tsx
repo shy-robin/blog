@@ -74,8 +74,10 @@ export default async function PostPage({ params }: Props) {
           </div>
         )}
         <aside className="article-rail">
-          {!!headings.length && <ArticleTocNav headings={headings} />}
-          <ArticleRailTools />
+          <div className="article-rail-sticky">
+            {!!headings.length && <ArticleTocNav headings={headings} />}
+            <ArticleRailTools />
+          </div>
         </aside>
         <div className="article-layout">
           {!!headings.length && (

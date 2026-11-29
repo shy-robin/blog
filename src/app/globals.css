@@ -727,15 +727,24 @@ summary:focus-visible,
   display: none;
 }
 @media (min-width: 1360px) {
+  .article {
+    position: relative;
+  }
   .article-rail {
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    top: 48px;
-    bottom: 48px;
-    left: calc(50% + 408px);
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 48px);
     width: 200px;
     font-size: 13px;
+  }
+  .article-rail-sticky {
+    position: sticky;
+    top: 48px;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 96px);
   }
   .article-rail-label {
     margin: 0 0 12px;
@@ -764,7 +773,9 @@ summary:focus-visible,
     font-size: 14px;
     line-height: 1.5;
     text-decoration: none;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition:
       color 200ms ease,
       border-color 200ms ease;

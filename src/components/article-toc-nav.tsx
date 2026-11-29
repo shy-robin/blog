@@ -49,6 +49,7 @@ export function ArticleTocNav({ headings }: { headings: Heading[] }) {
           >
             <a
               href={`#${group.head.id}`}
+              title={group.head.text}
               aria-current={activeId === group.head.id ? "location" : undefined}
             >
               {group.head.text}
@@ -59,6 +60,7 @@ export function ArticleTocNav({ headings }: { headings: Heading[] }) {
                   <li key={child.id}>
                     <a
                       href={`#${child.id}`}
+                      title={child.text}
                       aria-current={
                         activeId === child.id ? "location" : undefined
                       }
