@@ -821,35 +821,26 @@ summary:focus-visible,
     display: none;
   }
   .article-rail-tools {
-    display: grid;
+    display: flex;
     margin-top: auto;
     padding-top: 16px;
   }
-  .article-rail-progress {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    margin: 0;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
   .article-rail-tools button {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 0;
+    margin: 0 -11px;
+    padding: 11px;
     border: 0;
     background: none;
-    color: var(--muted);
-    font: inherit;
-    text-align: left;
+    color: var(--accent);
     cursor: pointer;
-    transition: color 200ms ease;
+    transition: opacity 200ms ease;
   }
   .article-rail-tools button:hover {
-    color: var(--accent);
+    opacity: 0.7;
+  }
+  .article-rail-tools svg {
+    width: 22px;
+    height: 22px;
   }
   @media (prefers-reduced-motion: reduce) {
     .progress-fill,
