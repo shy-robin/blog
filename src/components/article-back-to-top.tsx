@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { scrollToTop, useReadingProgress } from "./article-reading";
 
 const SHOW_AFTER_PERCENT = 10;
@@ -9,13 +9,26 @@ export function ArticleBackToTop() {
   const button = useRef<HTMLButtonElement>(null);
   const progress = useReadingProgress(button);
   const visible = progress >= SHOW_AFTER_PERCENT;
+  const [launching, setLaunching] = useState(false);
+  const className = [
+    "back-to-top",
+    visible && "is-visible",
+    launching && "is-launching",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  function launch() {
+    setLaunching(true);
+    scrollToTop();
+  }
 
   return (
     <button
       ref={button}
       type="button"
-      className={`back-to-top${visible ? " is-visible" : ""}`}
-      onClick={scrollToTop}
+      className={className}
+      onClick={launch}
       title="回到顶部"
       aria-label={`回到顶部，阅读进度 ${progress}%`}
       tabIndex={visible ? 0 : -1}
@@ -41,10 +54,12 @@ export function ArticleBackToTop() {
         />
       </svg>
       <svg
+        className="back-to-top-rocket"
         width="18"
         height="18"
         viewBox="0 0 1024 1024"
         fill="currentColor"
+        onAnimationEnd={() => setLaunching(false)}
         aria-hidden="true"
         focusable="false"
       >
