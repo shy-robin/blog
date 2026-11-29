@@ -41,8 +41,8 @@ export function SiteHeader({ active }: { active?: NavPage }) {
             {item.label}
           </Link>
         ))}
-        <ThemeToggle />
       </nav>
+      <ThemeToggle />
     </header>
   );
 }
