@@ -875,7 +875,7 @@ summary:focus-visible,
 .blog-shell:has(.article),
 .blog-shell:has(.home) {
   width: min(100%, 880px);
-  padding-inline: 40px;
+  padding-inline: 80px;
 }
 .about-layout {
   display: grid;
