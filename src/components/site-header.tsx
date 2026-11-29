@@ -24,7 +24,7 @@ export function SiteHeader({ active }: { active?: NavPage }) {
           height={28}
           unoptimized
         />
-        Blog
+        Robin&apos;s Blog
       </Link>
       <nav className="site-nav" aria-label="主导航">
         {destinations.map((item) => (
