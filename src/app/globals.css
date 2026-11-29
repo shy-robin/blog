@@ -541,7 +541,7 @@ summary:focus-visible,
   flex-wrap: wrap;
   gap: 4px 12px;
   margin: 56px 0 0;
-  padding: 24px 0 0;
+  padding: 12px 0 0;
   border-top: 1px solid var(--line);
   list-style: none;
   font-size: 14px;
@@ -1025,28 +1025,6 @@ summary:focus-visible,
     animation: none;
     transition: none;
   }
-}
-.article-end {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  margin: 56px 0 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-  font-size: 15px;
-  color: var(--muted);
-}
-.article-end::before {
-  content: "";
-  width: 32px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--accent);
-}
-.article-end span {
-  letter-spacing: 0.4em;
-  margin-right: -0.4em;
 }
 .empty-state {
   padding: 52px 0;

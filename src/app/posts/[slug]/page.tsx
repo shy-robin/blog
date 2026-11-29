@@ -90,9 +90,6 @@ export default async function PostPage({ params }: Props) {
               ))}
             </ul>
           )}
-          <p className="article-end">
-            <span>感谢阅读</span>
-          </p>
         </div>
         <ArticleRail headings={headings} />
         <Comments postId={post._id} />
