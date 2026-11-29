@@ -22,7 +22,7 @@ function applyTheme(next: Theme, setTheme: (theme: Theme) => void) {
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
   const [pulls, setPulls] = useState(0);
-  const knob = useRef<HTMLSpanElement>(null);
+  const chime = useRef<SVGSVGElement>(null);
   const chosen = useRef(chosenInSession);
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export function ThemeToggle() {
     chosen.current = true;
     chosenInSession = true;
     setPulls((count) => count + 1);
-    const rect = knob.current?.getBoundingClientRect();
+    const rect = chime.current?.getBoundingClientRect();
     const update = () => flushSync(() => applyTheme(next, setTheme));
     if (rect) {
       revealFrom(
@@ -121,7 +121,22 @@ export function ThemeToggle() {
         data-pulled={pulls > 0 ? true : undefined}
       >
         <span className="pull-cord-line" aria-hidden="true" />
-        <span className="pull-cord-knob" ref={knob} aria-hidden="true" />
+        <svg
+          className="pull-cord-chime"
+          ref={chime}
+          viewBox="0 0 24 32"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="12" cy="2.5" r="1.5" />
+          <path d="M5 6.5h14" strokeWidth="2" />
+          <path d="M7.5 7v12M10.5 7v16M13.5 7v14M16.5 7v10" strokeWidth="2" />
+          <circle cx="12" cy="27" r="2" fill="currentColor" />
+        </svg>
       </span>
     </button>
   );
