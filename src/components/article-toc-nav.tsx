@@ -15,7 +15,13 @@ function groupHeadings(headings: Heading[]) {
   return groups;
 }
 
-export function ArticleTocNav({ headings }: { headings: Heading[] }) {
+export function ArticleTocNav({
+  headings,
+  ariaLabel = "文章目录",
+}: {
+  headings: Heading[];
+  ariaLabel?: string;
+}) {
   const listRef = useRef<HTMLElement>(null);
   const activeId = useActiveHeadingId(headings);
   const groups = groupHeadings(headings);
@@ -39,7 +45,7 @@ export function ArticleTocNav({ headings }: { headings: Heading[] }) {
   }, [activeId]);
 
   return (
-    <nav ref={listRef} aria-label="文章目录">
+    <nav ref={listRef} aria-label={ariaLabel}>
       <p className="article-rail-label">目录</p>
       <ol>
         {groups.map((group, index) => (

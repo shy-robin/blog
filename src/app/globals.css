@@ -725,12 +725,14 @@ summary:focus-visible,
   display: none;
 }
 @media (min-width: 1360px) {
-  .article {
+  .article,
+  .tag-page {
     display: grid;
     grid-template-columns: 720px 200px;
     column-gap: 48px;
   }
-  .article > :not(.article-rail) {
+  .article > :not(.article-rail),
+  .tag-page > :not(.article-rail) {
     grid-column: 1;
   }
   .article-rail {
@@ -1603,18 +1605,9 @@ body:has(.wechat-dialog[open]) {
   }
 }
 
-.tag-index {
-  column-count: 1;
-  column-gap: 48px;
-}
-@media (min-width: 640px) {
-  .tag-index {
-    column-count: 3;
-  }
-}
 .tag-group {
-  break-inside: avoid;
   margin-bottom: 36px;
+  scroll-margin-top: 48px;
 }
 .tag-group h2 {
   margin: 0 0 12px;

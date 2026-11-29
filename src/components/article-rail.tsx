@@ -5,13 +5,17 @@ import { ArticleTocNav } from "./article-toc-nav";
 
 export function ArticleRail({
   headings,
+  anchor: anchorSelector = ".article-content",
+  ariaLabel,
 }: {
   headings: { id: string; text: string; level?: string }[];
+  anchor?: string;
+  ariaLabel?: string;
 }) {
   const [fixed, setFixed] = useState(false);
 
   useEffect(() => {
-    const anchor = document.querySelector(".article-content");
+    const anchor = document.querySelector(anchorSelector);
     if (!anchor) return;
     let frame = 0;
     const update = () => {
@@ -29,12 +33,14 @@ export function ArticleRail({
       window.removeEventListener("resize", schedule);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [anchorSelector]);
 
   return (
     <aside className={fixed ? "article-rail is-fixed" : "article-rail"}>
       <div className="article-rail-inner">
-        {!!headings.length && <ArticleTocNav headings={headings} />}
+        {!!headings.length && (
+          <ArticleTocNav headings={headings} ariaLabel={ariaLabel} />
+        )}
       </div>
     </aside>
   );
