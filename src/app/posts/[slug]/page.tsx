@@ -5,7 +5,7 @@ import { SanityImage } from "@/components/sanity-image";
 import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/article-body";
 import { BackArrow } from "@/components/back-arrow";
-import { ArticleTocNav } from "@/components/article-toc-nav";
+import { ArticleRail } from "@/components/article-rail";
 import { ArticleBackToTop } from "@/components/article-back-to-top";
 import { ArticleMobileToc } from "@/components/article-mobile-toc";
 import { PreviewBanner } from "@/components/preview-banner";
@@ -85,11 +85,7 @@ export default async function PostPage({ params }: Props) {
             <Link href="/posts">继续浏览文章 →</Link>
           </div>
         </div>
-        <aside className="article-rail">
-          <div className="article-rail-sticky">
-            {!!headings.length && <ArticleTocNav headings={headings} />}
-          </div>
-        </aside>
+        <ArticleRail headings={headings} />
         <Comments postId={post._id} />
         <ArticleBackToTop />
       </article>

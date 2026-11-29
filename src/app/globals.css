@@ -743,12 +743,16 @@ summary:focus-visible,
     grid-column: 2;
     grid-row: 2 / span 2;
     align-self: start;
-    position: sticky;
-    top: 48px;
     height: calc(100vh - 96px);
     font-size: 13px;
   }
-  .article-rail-sticky {
+  .article-rail.is-fixed {
+    position: fixed;
+    top: 48px;
+    left: calc(50% + 408px);
+    width: 200px;
+  }
+  .article-rail-inner {
     display: flex;
     flex-direction: column;
     height: 100%;
