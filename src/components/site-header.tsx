@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "./theme-toggle";
 import { playNavigationSound } from "@/lib/navigation-sound";
@@ -11,17 +12,19 @@ const destinations: { href: string; label: string; key: NavPage }[] = [
   { href: "/about", label: "关于", key: "about" },
 ];
 
-export function SiteHeader({
-  active,
-  name = "ShyRobin",
-}: {
-  active?: NavPage;
-  name?: string;
-}) {
+export function SiteHeader({ active }: { active?: NavPage }) {
   return (
     <header className="site-header">
       <Link className="site-logo" href="/">
-        {name}
+        <Image
+          className="site-logo-avatar"
+          src="/site-icon"
+          alt=""
+          width={28}
+          height={28}
+          unoptimized
+        />
+        Blog
       </Link>
       <nav className="site-nav" aria-label="主导航">
         {destinations.map((item) => (

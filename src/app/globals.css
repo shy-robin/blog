@@ -255,10 +255,18 @@ summary:focus-visible,
   margin-inline: auto;
 }
 .site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--foreground);
   font-size: 20px;
   text-decoration: none;
   white-space: nowrap;
+}
+.site-logo-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
 }
 .site-nav {
   display: flex;
