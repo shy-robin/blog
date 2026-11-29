@@ -961,8 +961,16 @@ summary:focus-visible,
   padding-top: 24px;
 }
 .about-identity {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
   margin-bottom: 48px;
   min-width: 0;
+}
+.about-identity-text {
+  min-width: 0;
+  flex: 1;
 }
 .profile-avatar {
   width: 96px;
@@ -970,7 +978,7 @@ summary:focus-visible,
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  flex: none;
   background: transparent;
 }
 .profile-initial {
@@ -1359,7 +1367,6 @@ summary:focus-visible,
   }
   .profile-avatar {
     width: 72px;
-    margin-bottom: 16px;
   }
   .about-identity h1 {
     font-size: 22px;

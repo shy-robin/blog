@@ -38,6 +38,13 @@ export default async function AboutPage() {
     <BlogShell active="about" className="about-shell">
       <div className="about-page">
         <header className="about-identity">
+          <div className="about-identity-text">
+            <h1>
+              {profile.name}
+              <span className="brand-dot">.</span>
+            </h1>
+            <p className="about-headline">{profile.intro}</p>
+          </div>
           <div className="profile-avatar">
             {avatar ? (
               <SanityImage
@@ -52,11 +59,6 @@ export default async function AboutPage() {
               avatarFallback
             )}
           </div>
-          <h1>
-            {profile.name}
-            <span className="brand-dot">.</span>
-          </h1>
-          <p className="about-headline">{profile.intro}</p>
         </header>
         <div className="about-reading">
           {!!paragraphs.length && (
