@@ -60,15 +60,6 @@ export default async function PostPage({ params }: Props) {
             <span>{stats.minutes} 分钟</span>
             <span>{stats.words} 字</span>
           </div>
-          {!!post.tags?.length && (
-            <ul className="article-tags" aria-label="文章标签">
-              {post.tags.map((tag) => (
-                <li key={tag}>
-                  <Link href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</Link>
-                </li>
-              ))}
-            </ul>
-          )}
         </header>
         <div className="article-content">
           {post.excerpt && <p className="article-summary">{post.excerpt}</p>}
@@ -90,6 +81,15 @@ export default async function PostPage({ params }: Props) {
             )}
             <ArticleBody body={post.body || []} />
           </div>
+          {!!post.tags?.length && (
+            <ul className="article-tags" aria-label="文章标签">
+              {post.tags.map((tag) => (
+                <li key={tag}>
+                  <Link href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="article-end">
             <span>感谢阅读</span>
           </p>
