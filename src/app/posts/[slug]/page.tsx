@@ -74,10 +74,6 @@ export default async function PostPage({ params }: Props) {
           </div>
         )}
         <aside className="article-rail">
-          <Link className="back-link" href="/posts">
-            <BackArrow />
-            所有文章
-          </Link>
           {!!headings.length && <ArticleTocNav headings={headings} />}
           <ArticleRailTools />
         </aside>

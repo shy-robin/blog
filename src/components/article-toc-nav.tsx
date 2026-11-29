@@ -3,13 +3,27 @@
 import { useEffect, useRef } from "react";
 import { useActiveHeadingId } from "./article-reading";
 
-export function ArticleTocNav({
-  headings,
-}: {
-  headings: { id: string; text: string; level?: string }[];
-}) {
+type Heading = { id: string; text: string; level?: string };
+
+function groupHeadings(headings: Heading[]) {
+  const groups: { head: Heading; children: Heading[] }[] = [];
+  for (const heading of headings) {
+    const last = groups[groups.length - 1];
+    if (heading.level === "h3" && last) last.children.push(heading);
+    else groups.push({ head: heading, children: [] });
+  }
+  return groups;
+}
+
+export function ArticleTocNav({ headings }: { headings: Heading[] }) {
   const listRef = useRef<HTMLElement>(null);
   const activeId = useActiveHeadingId(headings);
+  const groups = groupHeadings(headings);
+  const activeGroup = groups.findIndex(
+    (group) =>
+      group.head.id === activeId ||
+      group.children.some((child) => child.id === activeId),
+  );
 
   useEffect(() => {
     const list = listRef.current;
@@ -26,19 +40,35 @@ export function ArticleTocNav({
 
   return (
     <nav ref={listRef} aria-label="文章目录">
-      <p className="article-rail-label">本文目录</p>
+      <p className="article-rail-label">目录</p>
       <ol>
-        {headings.map((heading) => (
+        {groups.map((group, index) => (
           <li
-            key={heading.id}
-            className={heading.level === "h3" ? "toc-nested" : ""}
+            key={group.head.id}
+            className={index === activeGroup ? "is-active" : ""}
           >
             <a
-              href={`#${heading.id}`}
-              aria-current={activeId === heading.id ? "location" : undefined}
+              href={`#${group.head.id}`}
+              aria-current={activeId === group.head.id ? "location" : undefined}
             >
-              {heading.text}
+              {group.head.text}
             </a>
+            {index === activeGroup && !!group.children.length && (
+              <ol className="toc-children">
+                {group.children.map((child) => (
+                  <li key={child.id}>
+                    <a
+                      href={`#${child.id}`}
+                      aria-current={
+                        activeId === child.id ? "location" : undefined
+                      }
+                    >
+                      {child.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            )}
           </li>
         ))}
       </ol>
