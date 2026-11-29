@@ -20,6 +20,7 @@ function validDate(value?: string) {
 export function buildSitemap(posts: Post[]): MetadataRoute.Sitemap {
   return [
     { url: absoluteUrl("/posts"), changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/tags"), changeFrequency: "weekly", priority: 0.6 },
     {
       url: absoluteUrl("/projects"),
       changeFrequency: "monthly",

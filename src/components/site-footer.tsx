@@ -9,6 +9,9 @@ export function SiteFooter() {
             <Link href="/posts">文章</Link>
           </li>
           <li>
+            <Link href="/tags">标签</Link>
+          </li>
+          <li>
             <Link href="/projects">项目</Link>
           </li>
           <li>

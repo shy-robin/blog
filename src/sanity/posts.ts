@@ -37,6 +37,17 @@ export const getPosts = cache(
       options,
     ),
 );
+export const getTagCounts = cache(async () => {
+  const counts = new Map<string, number>();
+  for (const post of await getPosts()) {
+    for (const tag of new Set(post.tags || []))
+      counts.set(tag, (counts.get(tag) || 0) + 1);
+  }
+  return Array.from(counts, ([name, count]) => ({ name, count }));
+});
+export const getPostsByTag = cache(async (tag: string) =>
+  (await getPosts()).filter((post) => post.tags?.includes(tag)),
+);
 export const getPost = cache(
   async (slug: string, draft = false): Promise<Post | null> => {
     if (draft)

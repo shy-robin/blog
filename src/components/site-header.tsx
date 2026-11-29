@@ -5,9 +5,10 @@ import Link from "next/link";
 import { ThemeToggle } from "./theme-toggle";
 import { playNavigationSound } from "@/lib/navigation-sound";
 
-export type NavPage = "posts" | "projects" | "about";
+export type NavPage = "posts" | "tags" | "projects" | "about";
 const destinations: { href: string; label: string; key: NavPage }[] = [
   { href: "/posts", label: "文章", key: "posts" },
+  { href: "/tags", label: "标签", key: "tags" },
   { href: "/projects", label: "项目", key: "projects" },
   { href: "/about", label: "关于", key: "about" },
 ];
