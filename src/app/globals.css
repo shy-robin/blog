@@ -331,10 +331,9 @@ summary:focus-visible,
 .pull-cord-chime {
   position: absolute;
   top: 40px;
-  left: -11px;
-  width: 24px;
-  height: 32px;
-  overflow: visible;
+  left: -17px;
+  width: 34px;
+  height: 34px;
 }
 .pull-cord[aria-checked="true"] .pull-cord-chime {
   color: var(--accent);
