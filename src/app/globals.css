@@ -316,7 +316,7 @@ summary:focus-visible,
   width: 0;
   height: 100%;
   transform-origin: 0 0;
-  animation: pull-cord-sway 5.2s ease-in-out infinite alternate;
+  animation: pull-cord-sway 9s ease-in-out infinite;
 }
 .pull-cord-chain {
   position: absolute;
@@ -336,10 +336,19 @@ summary:focus-visible,
 .pull-cord-chain[data-pulled] .pull-cord-line {
   animation: pull-cord-line 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.pull-cord-chime {
+.pull-cord-bell {
   position: absolute;
   top: 44px;
   left: -12px;
+  width: 24px;
+  height: 36px;
+  transform-origin: 50% 0;
+  animation: pull-cord-swing 3.4s ease-in-out infinite alternate;
+}
+.pull-cord-chime {
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 24px;
   height: 36px;
   overflow: visible;
@@ -356,11 +365,34 @@ summary:focus-visible,
   border-radius: 8px;
 }
 @keyframes pull-cord-sway {
+  0% {
+    transform: rotate(0deg);
+  }
+  12% {
+    transform: rotate(2.4deg);
+  }
+  30% {
+    transform: rotate(-1.6deg);
+  }
+  46% {
+    transform: rotate(3deg);
+  }
+  62% {
+    transform: rotate(-2.2deg);
+  }
+  78% {
+    transform: rotate(1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes pull-cord-swing {
   from {
-    transform: rotate(-3deg);
+    transform: rotate(-1.4deg);
   }
   to {
-    transform: rotate(3deg);
+    transform: rotate(1.6deg);
   }
 }
 @keyframes pull-cord-chime {
@@ -1369,6 +1401,7 @@ summary:focus-visible,
     transition: none;
   }
   .pull-cord-sway,
+  .pull-cord-bell,
   .pull-cord-chain[data-pulled] .pull-cord-chime,
   .pull-cord-chain[data-pulled] .pull-cord-line {
     animation: none;

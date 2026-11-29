@@ -122,23 +122,31 @@ export function ThemeToggle() {
           data-pulled={pulls > 0 ? true : undefined}
         >
           <span className="pull-cord-line" aria-hidden="true" />
-          <svg
-            className="pull-cord-chime"
-            ref={chime}
-            viewBox="0 0 24 36"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <circle cx="12" cy="2" r="1.4" fill="currentColor" stroke="none" />
-            <path d="M4 15C4 8.9 7.6 4.5 12 4.5S20 8.9 20 15Z" />
-            <path d="M3 15h18" />
-            <rect x="10.5" y="18" width="3" height="16" rx="1.5" />
-          </svg>
+          <span className="pull-cord-bell">
+            <svg
+              className="pull-cord-chime"
+              ref={chime}
+              viewBox="0 0 24 36"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle
+                cx="12"
+                cy="2"
+                r="1.4"
+                fill="currentColor"
+                stroke="none"
+              />
+              <path d="M4 15C4 8.9 7.6 4.5 12 4.5S20 8.9 20 15Z" />
+              <path d="M3 15h18" />
+              <rect x="10.5" y="18" width="3" height="16" rx="1.5" />
+            </svg>
+          </span>
         </span>
       </span>
     </button>
