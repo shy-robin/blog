@@ -90,10 +90,9 @@ export default async function PostPage({ params }: Props) {
             )}
             <ArticleBody body={post.body || []} />
           </div>
-          <div className="article-end">
+          <p className="article-end">
             <span>感谢阅读</span>
-            <Link href="/posts">继续浏览文章 →</Link>
-          </div>
+          </p>
         </div>
         <ArticleRail headings={headings} />
         <Comments postId={post._id} />
