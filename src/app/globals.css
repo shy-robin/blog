@@ -326,8 +326,8 @@ summary:focus-visible,
   align-items: baseline;
   gap: 10px;
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 600;
   margin: 0;
   letter-spacing: -0.01em;
   line-height: 1.5;
@@ -341,8 +341,8 @@ summary:focus-visible,
   align-items: baseline;
   gap: 10px;
   margin-bottom: 4px;
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.5;
 }
 .post-year h2::before {
@@ -430,9 +430,9 @@ summary:focus-visible,
 .article-header h1 {
   margin: 24px 0 20px;
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.4vw, 38px);
+  font-size: clamp(24px, 3vw, 32px);
   line-height: 1.4;
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.01em;
   text-wrap: pretty;
   overflow-wrap: anywhere;
@@ -498,16 +498,16 @@ summary:focus-visible,
 .article-body h1,
 .article-body h2 {
   font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 400;
+  font-size: 22px;
+  font-weight: 600;
   margin: 56px 0 16px;
   line-height: 1.4;
   letter-spacing: -0.01em;
   scroll-margin-top: 24px;
 }
 .article-body h3 {
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 600;
   margin: 30px 0 14px;
   scroll-margin-top: 24px;
 }
@@ -942,8 +942,8 @@ summary:focus-visible,
 .empty-state h2,
 .empty-state h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 24px;
+  font-weight: 600;
+  font-size: 20px;
 }
 .empty-state p {
   margin-top: 12px;
@@ -990,8 +990,8 @@ summary:focus-visible,
 }
 .about-identity h1 {
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.01em;
   margin: 0 0 16px;
@@ -1008,8 +1008,8 @@ summary:focus-visible,
 }
 .about-identity h2 {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.4;
   margin-bottom: 12px;
 }
@@ -1046,8 +1046,8 @@ summary:focus-visible,
 }
 .about-section h2 {
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
   margin-bottom: 24px;
@@ -1098,8 +1098,8 @@ summary:focus-visible,
   margin-bottom: 8px;
 }
 .experience-list h3 {
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 600;
 }
 .experience-organization {
   font-size: 13px;
@@ -1138,8 +1138,8 @@ summary:focus-visible,
   min-width: 0;
 }
 .project-content h2 {
-  font-size: 24px;
-  font-weight: 400;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -1336,9 +1336,9 @@ summary:focus-visible,
 }
 .status-page h1 {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 26px;
   margin: 20px 0;
-  font-weight: 400;
+  font-weight: 600;
 }
 .status-page > p {
   color: var(--muted);
@@ -1385,13 +1385,13 @@ summary:focus-visible,
     margin-bottom: 16px;
   }
   .about-identity h1 {
-    font-size: 26px;
+    font-size: 22px;
   }
   .page-intro h1 {
-    font-size: 26px;
+    font-size: 22px;
   }
   .about-section h2 {
-    font-size: 24px;
+    font-size: 20px;
   }
   .about-section + .about-section {
     margin-top: 40px;
@@ -1452,8 +1452,8 @@ summary:focus-visible,
 }
 .wechat-dialog h2 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 600;
 }
 .wechat-dialog-heading button {
   display: grid;
@@ -1515,8 +1515,8 @@ body:has(.wechat-dialog[open]) {
 .home-identity h1 {
   margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 600;
   line-height: 1.35;
 }
 .home-intro {
@@ -1605,8 +1605,8 @@ body:has(.wechat-dialog[open]) {
 .tag-group h2 {
   margin: 0 0 12px;
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: 600;
 }
 .tag-group ul {
   margin: 0;
