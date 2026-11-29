@@ -59,9 +59,9 @@ export default async function PostPage({ params }: Props) {
               </ul>
             )}
           </div>
-          {post.excerpt && <p className="article-summary">{post.excerpt}</p>}
         </header>
         <div className="article-content">
+          {post.excerpt && <p className="article-summary">{post.excerpt}</p>}
           {cover && (
             <div className="article-cover">
               <SanityImage

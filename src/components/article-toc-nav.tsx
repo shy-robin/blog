@@ -43,10 +43,7 @@ export function ArticleTocNav({ headings }: { headings: Heading[] }) {
       <p className="article-rail-label">目录</p>
       <ol>
         {groups.map((group, index) => (
-          <li
-            key={group.head.id}
-            className={index === activeGroup ? "is-active" : ""}
-          >
+          <li key={group.head.id}>
             <a
               href={`#${group.head.id}`}
               title={group.head.text}
