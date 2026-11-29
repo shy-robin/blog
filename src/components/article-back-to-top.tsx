@@ -41,18 +41,19 @@ export function ArticleBackToTop() {
         />
       </svg>
       <svg
-        width="20"
-        height="20"
+        width="18"
+        height="18"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.8"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
         focusable="false"
       >
-        <path d="M12 19V5M6 11l6-6 6 6" />
+        <path d="M12 18.5V7.5" />
+        <path d="M7.5 12 12 7.5 16.5 12" />
       </svg>
     </button>
   );
