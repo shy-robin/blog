@@ -104,15 +104,7 @@ export function GiscusComments({
   }, [config, postId, visible, attempt]);
 
   return (
-    <section
-      ref={sectionRef}
-      className="comments-section"
-      aria-labelledby="comments-heading"
-    >
-      <div className="comments-heading">
-        <h2 id="comments-heading">评论与讨论</h2>
-        <p>欢迎交流。发表评论需要登录 GitHub。</p>
-      </div>
+    <section ref={sectionRef} className="comments-section" aria-label="评论">
       <div aria-live="polite">
         {!visible ? (
           <button className="comments-action" onClick={() => setVisible(true)}>

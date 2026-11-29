@@ -36,7 +36,8 @@ test("initial rendering leaves external comments unloaded and offers a GitHub fa
   const html = renderToStaticMarkup(
     createElement(GiscusComments, { config: values, postId: "article-1" }),
   );
-  assert.match(html, /评论与讨论/);
+  assert.match(html, /aria-label="评论"/);
+  assert.doesNotMatch(html, /评论与讨论|欢迎交流/);
   assert.match(html, /加载评论/);
   assert.match(html, /https:\/\/github.com\/shy-robin\/blog\/discussions/);
   assert.doesNotMatch(html, /<script|<iframe/);

@@ -1206,19 +1206,11 @@ summary:focus-visible,
   padding-top: 32px;
   max-width: 740px;
 }
-.comments-heading h2 {
-  font-size: 22px;
-  font-weight: 400;
-}
-.comments-heading p,
 .comments-status,
 .comments-error p {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
-}
-.comments-heading p {
-  margin: 10px 0 24px;
 }
 .comments-status {
   margin-bottom: 20px;
