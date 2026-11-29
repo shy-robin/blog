@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: { default: site.title, template: "%s | ShyRobin" },
   description: site.description,
   alternates: { types: { "application/rss+xml": absoluteUrl("/feed.xml") } },
+  icons: { icon: "/site-icon" },
   openGraph: {
     type: "website",
     siteName: site.name,
