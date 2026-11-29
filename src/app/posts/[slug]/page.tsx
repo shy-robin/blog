@@ -5,6 +5,7 @@ import { SanityImage } from "@/components/sanity-image";
 import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/article-body";
 import { BackArrow } from "@/components/back-arrow";
+import { TagIcon } from "@/components/tag-icon";
 import { ArticleRail } from "@/components/article-rail";
 import { ArticleBackToTop } from "@/components/article-back-to-top";
 import { ArticleMobileToc } from "@/components/article-mobile-toc";
@@ -52,11 +53,6 @@ export default async function PostPage({ params }: Props) {
                 {formatArticleDate(post.publishedAt)}
               </time>
             )}
-            {showUpdated && (
-              <time dateTime={post.revisedAt}>
-                更新于 {formatArticleDate(post.revisedAt)}
-              </time>
-            )}
             <span>{stats.minutes} 分钟</span>
             <span>{stats.words} 字</span>
           </div>
@@ -82,13 +78,25 @@ export default async function PostPage({ params }: Props) {
             <ArticleBody body={post.body || []} />
           </div>
           {!!post.tags?.length && (
-            <ul className="article-tags" aria-label="文章标签">
-              {post.tags.map((tag) => (
-                <li key={tag}>
-                  <Link href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</Link>
-                </li>
-              ))}
-            </ul>
+            <div className="article-tags-row">
+              <TagIcon />
+              <ul className="article-tags" aria-label="文章标签">
+                {post.tags.map((tag) => (
+                  <li key={tag}>
+                    <Link href={`/tags/${encodeURIComponent(tag)}`}>
+                      #{tag}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {showUpdated && (
+            <p className="article-updated">
+              <time dateTime={post.revisedAt}>
+                更新于 {formatArticleDate(post.revisedAt)}
+              </time>
+            </p>
           )}
         </div>
         <ArticleRail headings={headings} />
