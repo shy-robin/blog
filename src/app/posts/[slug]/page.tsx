@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/article-body";
 import { BackArrow } from "@/components/back-arrow";
 import { ArticleTocNav } from "@/components/article-toc-nav";
-import { ArticleRailTools } from "@/components/article-rail-tools";
+import { ArticleBackToTop } from "@/components/article-back-to-top";
 import { ArticleMobileToc } from "@/components/article-mobile-toc";
 import { PreviewBanner } from "@/components/preview-banner";
 import { getPost, getHeadings, formatDate } from "@/sanity/posts";
@@ -88,10 +88,10 @@ export default async function PostPage({ params }: Props) {
         <aside className="article-rail">
           <div className="article-rail-sticky">
             {!!headings.length && <ArticleTocNav headings={headings} />}
-            <ArticleRailTools />
           </div>
         </aside>
         <Comments postId={post._id} />
+        <ArticleBackToTop />
       </article>
     </>
   );
