@@ -8,7 +8,7 @@ import { BackArrow } from "@/components/back-arrow";
 import { TagIcon } from "@/components/tag-icon";
 import { ArticleRail } from "@/components/article-rail";
 import { ArticleBackToTop } from "@/components/article-back-to-top";
-import { ArticleMobileToc } from "@/components/article-mobile-toc";
+import { ArticleTocButton } from "@/components/article-toc-button";
 import { PreviewBanner } from "@/components/preview-banner";
 import { getPost, getHeadings, formatArticleDate } from "@/sanity/posts";
 import { imageUrl, imageDimensions } from "@/sanity/images";
@@ -72,9 +72,7 @@ export default async function PostPage({ params }: Props) {
             </div>
           )}
           <div className="article-layout">
-            {!!headings.length && (
-              <ArticleMobileToc title={post.title} headings={headings} />
-            )}
+            {!!headings.length && <ArticleTocButton headings={headings} />}
             <ArticleBody body={post.body || []} />
           </div>
           {!!post.tags?.length && (
