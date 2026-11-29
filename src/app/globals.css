@@ -410,7 +410,7 @@ summary:focus-visible,
 }
 .article-header {
   max-width: 800px;
-  padding: 48px 0 0;
+  padding: 0;
 }
 .article-content {
   margin-top: 20px;
@@ -429,7 +429,7 @@ summary:focus-visible,
   display: none;
 }
 .article-header h1 {
-  margin: 30px 0 20px;
+  margin: 24px 0 20px;
   font-family: var(--font-display);
   font-size: clamp(28px, 3.4vw, 38px);
   line-height: 1.4;
