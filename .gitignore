@@ -16,8 +16,7 @@
 /migration-output/
 
 # next.js
-/.next/
-/.next-verify/
+/.next*/
 /out/
 
 # production
