@@ -61,33 +61,35 @@ export default async function PostPage({ params }: Props) {
           </div>
           {post.excerpt && <p className="article-summary">{post.excerpt}</p>}
         </header>
-        {cover && (
-          <div className="article-cover">
-            <SanityImage
-              key={cover}
-              src={cover}
-              alt={post.coverImage?.alt || ""}
-              {...imageDimensions(post.coverImage)}
-              priority
-              sizes="(max-width: 1000px) 100vw, 1000px"
-            />
-          </div>
-        )}
-        <aside className="article-rail">
-          <div className="article-rail-sticky">
-            {!!headings.length && <ArticleTocNav headings={headings} />}
-            <ArticleRailTools />
-          </div>
-        </aside>
-        <div className="article-layout">
-          {!!headings.length && (
-            <ArticleMobileToc title={post.title} headings={headings} />
+        <div className="article-content">
+          {cover && (
+            <div className="article-cover">
+              <SanityImage
+                key={cover}
+                src={cover}
+                alt={post.coverImage?.alt || ""}
+                {...imageDimensions(post.coverImage)}
+                priority
+                sizes="(max-width: 1000px) 100vw, 1000px"
+              />
+            </div>
           )}
-          <ArticleBody body={post.body || []} />
-        </div>
-        <div className="article-end">
-          <span>感谢阅读</span>
-          <Link href="/posts">继续浏览文章 →</Link>
+          <aside className="article-rail">
+            <div className="article-rail-sticky">
+              {!!headings.length && <ArticleTocNav headings={headings} />}
+              <ArticleRailTools />
+            </div>
+          </aside>
+          <div className="article-layout">
+            {!!headings.length && (
+              <ArticleMobileToc title={post.title} headings={headings} />
+            )}
+            <ArticleBody body={post.body || []} />
+          </div>
+          <div className="article-end">
+            <span>感谢阅读</span>
+            <Link href="/posts">继续浏览文章 →</Link>
+          </div>
         </div>
         <Comments postId={post._id} />
       </article>

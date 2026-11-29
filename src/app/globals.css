@@ -727,7 +727,7 @@ summary:focus-visible,
   display: none;
 }
 @media (min-width: 1360px) {
-  .article {
+  .article-content {
     position: relative;
   }
   .article-rail {
@@ -767,8 +767,8 @@ summary:focus-visible,
   }
   .article-rail li a {
     display: block;
-    padding: 6px 0 6px 14px;
-    border-left: 2px solid transparent;
+    position: relative;
+    padding: 3px 0 3px 14px;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.5;
@@ -776,9 +776,18 @@ summary:focus-visible,
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    transition:
-      color 200ms ease,
-      border-color 200ms ease;
+    transition: color 200ms ease;
+  }
+  .article-rail li a::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 4px;
+    height: 16px;
+    border-radius: 2px;
+    transform: translateY(-50%);
+    transition: background-color 200ms ease;
   }
   .article-rail .toc-children {
     margin-top: 2px;
@@ -793,14 +802,13 @@ summary:focus-visible,
   .article-rail a[aria-current="location"] {
     color: var(--foreground);
   }
-  .article-rail a[aria-current="location"] {
-    border-left-color: var(--accent);
-  }
-  .article-rail li.is-active > a {
-    border-left-color: var(--accent);
+  .article-rail a[aria-current="location"]::before,
+  .article-rail li.is-active > a::before {
+    background-color: var(--accent);
   }
   @media (prefers-reduced-motion: reduce) {
-    .article-rail li a {
+    .article-rail li a,
+    .article-rail li a::before {
       transition: none;
     }
   }
