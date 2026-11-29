@@ -960,24 +960,10 @@ summary:focus-visible,
 .about-page {
   padding-top: 24px;
 }
-.profile-avatar {
-  width: 96px;
-  aspect-ratio: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  background: transparent;
-}
 .profile-initial {
   font-size: 56px;
   font-weight: 400;
   letter-spacing: -0.04em;
-}
-.profile-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 .about-title {
   font-family: var(--font-display);
@@ -987,31 +973,6 @@ summary:focus-visible,
   letter-spacing: -0.01em;
   margin: 0 0 32px;
 }
-.about-identity {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 48px;
-  min-width: 0;
-}
-.about-identity-text {
-  min-width: 0;
-  flex: 1;
-}
-.about-name {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.5;
-  margin: 0 0 8px;
-}
-.about-headline {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-  margin: 0;
-}
 .about-copy {
   font-size: 16px;
   line-height: 2;
@@ -1019,16 +980,6 @@ summary:focus-visible,
 }
 .about-copy p + p {
   margin-top: 16px;
-}
-.about-contact {
-  margin: 48px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-  overflow-wrap: anywhere;
-}
-.about-contact a {
-  color: var(--accent);
 }
 .project-list {
   display: grid;
@@ -1292,9 +1243,6 @@ summary:focus-visible,
     font-size: 42px;
     letter-spacing: -0.04em;
   }
-  .profile-avatar {
-    width: 72px;
-  }
   .about-title {
     font-size: 22px;
   }
@@ -1478,13 +1426,21 @@ body:has(.wechat-dialog[open]) {
   font-size: 14px;
   font-weight: 400;
 }
-.home-recent-heading a {
+.home-more {
+  display: flex;
+  justify-content: center;
+  margin: 32px 0 0;
+}
+.home-more a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--muted);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
-.home-recent-heading a:hover {
+.home-more a:hover {
   color: var(--accent);
 }
 .home-recent .post-list {

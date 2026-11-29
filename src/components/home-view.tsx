@@ -101,7 +101,6 @@ export function HomeView({
       <section className="home-recent" aria-labelledby="home-recent-heading">
         <div className="home-recent-heading">
           <h2 id="home-recent-heading">最近文章</h2>
-          <Link href="/posts">全部文章</Link>
         </div>
         {recent.length ? (
           <ul className="post-list">
@@ -111,6 +110,11 @@ export function HomeView({
           </ul>
         ) : (
           <p className="home-empty">文章正在准备中。</p>
+        )}
+        {recent.length > 0 && (
+          <p className="home-more">
+            <Link href="/posts">查看全部</Link>
+          </p>
         )}
       </section>
     </div>

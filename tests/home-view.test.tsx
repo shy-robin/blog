@@ -50,7 +50,7 @@ test("home shows profile, contact icons and the eight most recent articles", () 
   }
   assert.match(html, /wpa\.qq\.com/);
   assert.match(html, /aria-haspopup="dialog"/);
-  assert.match(html, /全部文章/);
+  assert.match(html, /查看全部/);
   assert.equal((html.match(/href="\/posts\/example-/g) || []).length, 8);
   assert.doesNotMatch(html, /示例文章 9|示例文章 10/);
   assert.doesNotMatch(html, /twitter|t\.me|x\.com/i);
