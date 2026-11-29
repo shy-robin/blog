@@ -546,6 +546,16 @@ summary:focus-visible,
   font-size: 14px;
   color: var(--muted);
 }
+.article-tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.article-tags a:hover {
+  color: var(--accent);
+}
 .article-summary {
   margin: 0 0 38px;
   padding: 16px 20px;

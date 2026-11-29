@@ -63,7 +63,9 @@ export default async function PostPage({ params }: Props) {
           {!!post.tags?.length && (
             <ul className="article-tags" aria-label="文章标签">
               {post.tags.map((tag) => (
-                <li key={tag}>#{tag}</li>
+                <li key={tag}>
+                  <Link href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</Link>
+                </li>
               ))}
             </ul>
           )}
