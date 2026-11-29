@@ -12,10 +12,10 @@ function shanghaiParts(value: string) {
   return { year: part("year"), month: part("month"), day: part("day") };
 }
 
-export function formatMonthDay(value?: string) {
+export function formatPostDate(value?: string) {
   if (!value || Number.isNaN(Date.parse(value))) return "";
-  const { month, day } = shanghaiParts(value);
-  return `${month}-${day}`;
+  const { year, month, day } = shanghaiParts(value);
+  return `${year}-${month}-${day}`;
 }
 
 export function groupPostsByYear<T extends { publishedAt?: string }>(

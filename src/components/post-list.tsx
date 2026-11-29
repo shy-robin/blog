@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Post } from "@/sanity/posts";
-import { formatMonthDay, groupPostsByYear } from "@/lib/post-archive";
+import { formatPostDate, groupPostsByYear } from "@/lib/post-archive";
 
 export function PostRow({ post }: { post: Post }) {
   return (
@@ -8,7 +8,7 @@ export function PostRow({ post }: { post: Post }) {
       <Link href={`/posts/${encodeURIComponent(post.slug)}`}>{post.title}</Link>
       {post.publishedAt && (
         <time dateTime={post.publishedAt}>
-          {formatMonthDay(post.publishedAt)}
+          {formatPostDate(post.publishedAt)}
         </time>
       )}
     </li>

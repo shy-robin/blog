@@ -68,25 +68,13 @@ export function formatArticleDate(value?: string) {
   if (!value || Number.isNaN(Date.parse(value))) return "";
   const parts = new Intl.DateTimeFormat("en", {
     year: "numeric",
-    month: "numeric",
-    day: "numeric",
-    timeZone: "Asia/Shanghai",
-  }).formatToParts(new Date(value));
-  const part = (type: string) =>
-    parts.find((item) => item.type === type)?.value;
-  return `${part("year")}年${part("month")}月${part("day")}日`;
-}
-export function formatDate(value?: string) {
-  if (!value || Number.isNaN(Date.parse(value))) return "";
-  const parts = new Intl.DateTimeFormat("en", {
-    year: "numeric",
     month: "2-digit",
     day: "2-digit",
     timeZone: "Asia/Shanghai",
   }).formatToParts(new Date(value));
   const part = (type: string) =>
     parts.find((item) => item.type === type)?.value;
-  return `${part("year")}/${part("month")}/${part("day")}`;
+  return `${part("year")}-${part("month")}-${part("day")}`;
 }
 export function getHeadings(body: PostBody[] = []) {
   return body.flatMap((block) => {

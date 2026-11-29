@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { formatMonthDay, groupPostsByYear } from "../src/lib/post-archive";
+import { formatPostDate, groupPostsByYear } from "../src/lib/post-archive";
 
 const posts = [
   { _id: "a", title: "新文章", publishedAt: "2026-11-24T10:00:00+08:00" },
@@ -28,9 +28,9 @@ test("uses Shanghai time when a UTC date falls on the previous year", () => {
   assert.equal(groups[0].year, "2026");
 });
 
-test("formats publication dates as MM-DD in Shanghai time", () => {
-  assert.equal(formatMonthDay("2026-11-24T10:00:00+08:00"), "11-24");
-  assert.equal(formatMonthDay("2026-01-05T00:30:00+08:00"), "01-05");
-  assert.equal(formatMonthDay(undefined), "");
-  assert.equal(formatMonthDay("not a date"), "");
+test("formats publication dates as YYYY-MM-DD in Shanghai time", () => {
+  assert.equal(formatPostDate("2026-11-24T10:00:00+08:00"), "2026-11-24");
+  assert.equal(formatPostDate("2026-01-05T00:30:00+08:00"), "2026-01-05");
+  assert.equal(formatPostDate(undefined), "");
+  assert.equal(formatPostDate("not a date"), "");
 });
